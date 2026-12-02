@@ -1,6 +1,6 @@
-"""area_law_plot.py - the area-law plot (Fig. 2 of the paper): excess area of the extremal surface against the
-transverse area of the slice v = v_c(y_0) over the same region. Equal areas (the dashed line) would be the area
-law S = A/4."""
+"""area_law_plot.py - the area-law plot (earlier version of Fig. 5 of the paper): excess area of the extremal
+surface against the transverse area of the slice v = v_c(y_0) over the same region. Equal areas (the dashed line)
+would be the area law S = A/4."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
