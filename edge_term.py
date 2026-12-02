@@ -34,10 +34,14 @@ K_VALUES = [0.2, 0.5, 1.0]
 # The shooting in ER_bridge.py fails for k = 1 at y_0 = 3.5.
 Y0_MAX = {1.0: 3.0}
 
+# Cutoff in v for the areas; for smaller cutoffs the subtraction loses accuracy
+# at large y_0.
+AREA_CUTOFF = 1e-3
+
 
 def regularised_area(case):
     y0, k = case
-    return case, ER_bridge.area_reg(y0, k)[0]
+    return case, ER_bridge.area_reg(y0, k, AREA_CUTOFF)[0]
 
 
 def comoving_volume(y0):
