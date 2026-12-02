@@ -597,8 +597,11 @@ def section_9():
               f"naive (B/v_1^2)^(3/2) = {s_naive:.5f}   2k = {2*kk}")
         print("      y_0     v_c        v_c/v_1     dA/l^3       dA/V_com")
         for y0 in [1.0, 1.5, 2.0, 2.5, 3.0, 3.5]:
-            Ak, vc = area_reg(y0, kk)
-            A0, _ = area_reg(y0, 0.0)
+            # areas with the cutoff 1e-3: for smaller cutoffs the subtraction
+            # loses accuracy at large y_0
+            Ak, _ = area_reg(y0, kk, 1e-3)
+            A0, _ = area_reg(y0, 0.0, 1e-3)
+            vc = find_vc(y0, kk, 1e-4)
             d = Ak - A0
             print(f"      {y0:4.1f}  {vc:.6f}   {vc/v1:8.5f}  {d:11.4f}  {d/Vcom(y0):10.5f}")
         print()
