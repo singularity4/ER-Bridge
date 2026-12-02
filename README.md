@@ -10,9 +10,10 @@ Numerical calculations for "*An Einstein–Rosen bridge in the holographic dual 
 ```bash
 pip install numpy scipy sympy pandas matplotlib
 python ER_bridge.py           # all sections; python ER_bridge.py 1 3 7 for selected sections
-python area_law_data.py       # data for Fig. 5
-python area_law_vcom_plot.py  # Fig. 5
+python penrose_plot.py        # Fig. 2
 python profile_plot.py        # Fig. 4
+python area_law_data.py       # data for Fig. 5 and Table 1
+python area_law_vcom_plot.py  # Fig. 5
 python area_law_plot.py       # earlier version of Fig. 5, against A_T
 python bridge_animation.py    # the animation below
 ```
