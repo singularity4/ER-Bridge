@@ -1,6 +1,6 @@
 """area_law_vcom_plot.py - the area-law plot (Fig. 5 of the paper): excess area of the extremal surface against the
 comoving volume V_com of the region (left), and their ratio against y_0 (right). The dashed lines are the first-order
-value dA / V_com = 2k, eq. (69). Reads area_law_data.csv written by area_law_data.py."""
+value dA / V_com = 2k, eq. (73). Reads area_law_data.csv written by area_law_data.py."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
