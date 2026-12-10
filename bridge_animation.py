@@ -19,7 +19,7 @@ from matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter
 # geometry, in the notation of the paper
 k = 1.0
 v_throat = k ** -0.25                          # throat, z_* = tau k^(-1/4)
-v_1 = 0.69320546                               # inner horizon at k = 1, eq. (17) of the paper
+v_1 = 0.69320546                               # inner horizon at k = 1, eq. (27) of the paper
 v_2 = 1 / (np.sqrt(k) * v_1)                   # outer horizon, from v_1 v_2 = k^(-1/2)
 v_min, v_max = 0.15, 6.7                       # range of v drawn; an inversion pair, v_min v_max ~ k^(-1/2)
 proper_times = np.geomspace(1.0, 3.0, 72)      # one frame per proper time tau
