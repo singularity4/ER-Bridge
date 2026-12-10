@@ -8,8 +8,9 @@ Numerical calculations for "*An Einstein–Rosen bridge in the holographic dual 
 ## Usage
 
 ```bash
-pip install numpy scipy sympy pandas matplotlib
+pip install numpy scipy sympy pandas matplotlib pypdf
 python ER_bridge.py           # all sections; python ER_bridge.py 1 3 7 for selected sections
+python bridge_figure.py       # Fig. 1
 python penrose_plot.py        # Fig. 2
 python profile_plot.py        # Fig. 4
 python area_law_data.py       # data for Fig. 5 and Table 1
