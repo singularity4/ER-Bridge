@@ -1,6 +1,6 @@
 """profile_plot.py - the profile plot (Fig. 4 of the paper): cross section of the extremal surface Sigma through
 y = 0, for k = 0.2 and y_0 = 1.5, 2.5, 3.5. Solid lines are the numerical solution v(y) of the Euler-Lagrange equation
-(74), dashed lines the approximation (76), v = v_1 sqrt(tanh^2 y_0 cosh^2 y - sinh^2 y), and the dotted line the
+(78), dashed lines the approximation (80), v = v_1 sqrt(tanh^2 y_0 cosh^2 y - sinh^2 y), and the dotted line the
 horizon v = v_1. Uses the solver of ER_bridge.py. Another k can be given as an argument: python profile_plot.py 0.5"""
 import sys
 import numpy as np
