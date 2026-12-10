@@ -33,9 +33,6 @@
 #
 #  Requires: sympy, numpy, scipy
 #  Runtime:  ~3 min for sections 1-6 and 10, ~15 min including 8 and 9.
-#
-#  An equivalent Wolfram Language implementation is provided in
-#  ER_bridge.wl.
 # =============================================================================
 
 import sys
@@ -69,7 +66,7 @@ def metric_components(zz, tt):
     return conf * A_of(vv), conf * B_of(vv) * tt**2, conf
 
 
-Z_STAR = tau / k ** sp.Rational(1, 4)  # the throat, eq. (2) of the write-up
+Z_STAR = tau / k ** sp.Rational(1, 4)  # the throat, eq. (4) of the paper
 OK, BAD = "  [OK]", "  [FAIL]"
 
 
@@ -216,11 +213,12 @@ def section_3():
         ok &= report(f"covariant theta_{name} == directional-derivative form",
                      sp.simplify(cov - heur) == 0)
 
-    print("\n    Factorised form (equivalent, used in the paper):")
-    print("      tau*theta_pm = (+/- sqrt(A) - v) * 3(k v^4 - 1)/(v(1 + k v^4))")
-    print("    Second factor vanishes at k v^4 = 1  -> BOTH expansions vanish")
-    print("      => z_* is a extremal surface (independent of section 1).")
-    print("    First factor vanishes at sqrt(A) = v  -> the trapping horizons.")
+    print("\n    For these l_pm:  tau*theta_pm = (+/- sqrt(A) - v) * 3(k v^4 - 1)/(v(1 + k v^4)).")
+    print("    Both l_pm tend to d/dtau at the throat, so this normalisation is singular there and")
+    print("    the factor (k v^4 - 1) is an artefact of it.  With null vectors regular at the throat")
+    print("    (Q = 1 in Sec. 3 of the paper):")
+    print("      theta_pm = (3/(sqrt(2) l)) (v -/+ sqrt(A)) / sqrt(B),   sqrt(A) = (1 - k v^4)/sqrt(B),")
+    print("    which does not vanish at the throat.  theta_+ vanishes at sqrt(A) = v: the trapping horizons.")
     return ok
 
 
@@ -592,9 +590,7 @@ def section_9():
     Vcom = lambda t: 2 * np.pi * (np.sinh(t) * np.cosh(t) - t)
     for kk in [0.2, 0.5]:
         v1 = v_horizon(kk)
-        s_naive = ((1 + kk * v1**4) / v1**2) ** 1.5
-        print(f"    k = {kk}   horizon v_1 = {v1:.6f}   "
-              f"naive (B/v_1^2)^(3/2) = {s_naive:.5f}   2k = {2*kk}")
+        print(f"    k = {kk}   horizon v_1 = {v1:.6f}   first-order value 2k = {2*kk}")
         print("      y_0     v_c        v_c/v_1     dA/l^3       dA/V_com")
         for y0 in [1.0, 1.5, 2.0, 2.5, 3.0, 3.5]:
             # areas with the cutoff 1e-3: for smaller cutoffs the subtraction
@@ -605,12 +601,9 @@ def section_9():
             d = Ak - A0
             print(f"      {y0:4.1f}  {vc:.6f}   {vc/v1:8.5f}  {d:11.4f}  {d/Vcom(y0):10.5f}")
         print()
-    print("    Open: dA/V_com converges, but not to (B(v_1)/v_1^2)^(3/2).  One")
-    print("    candidate explanation is that the surface tracks the horizon only")
-    print("    out to some y_* < y_0, and V_com ~ e^(2 y_0) in H^3 converts a")
-    print("    finite offset into a finite multiplicative factor.  This remains")
-    print("    unverified; the asymptotic coefficient is not obtained in closed")
-    print("    form, and the k^(3/4) thermal scaling is not seen over this range.")
+    print("    dA/V_com tends to a k-dependent constant at large y_0, close to the")
+    print("    first-order value 2k (Sec. 5.4 of the paper); the constant is not")
+    print("    obtained in closed form.")
     return True
 
 
